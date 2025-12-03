@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>高三單字比賽 練習系統</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div id="app-container">
+<header>
+  <h1>高三單字比賽 練習系統</h1>
+  <nav id="top-nav">
+    <button id="btn-list">單字列表</button>
+    <button id="btn-flash">單字卡</button>
+    <button id="btn-quiz">本章測驗</button>
+  </nav>
+  <div id="unit-buttons"></div>
+</header>
+
+<main id="main-area">
+  <section id="view-list" class="view">
+    <input id="search" placeholder="搜尋...">
+    <ul id="vocab-list"></ul>
+  </section>
+
+  <section id="view-flash" class="view hidden">
+    <div id="flashcard" class="card">---</div>
+    <div class="flash-controls">
+      <button id="prev">←</button>
+      <button id="flip">翻面</button>
+      <button id="next">→</button>
+    </div>
+  </section>
+
+  <section id="view-quiz" class="view hidden">
+    <h2 id="quiz-q"></h2>
+    <div id="choices"></div>
+    <div id="quiz-controls">
+      <button id="start-quiz">開始測驗</button>
+      <button id="end-quiz" class="hidden">結束測驗</button>
+    </div>
+    <div id="quiz-status"></div>
+    <div id="result-area"></div>
+  </section>
+</main>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
